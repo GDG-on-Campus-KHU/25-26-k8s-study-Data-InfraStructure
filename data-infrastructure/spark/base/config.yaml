@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spark-base-config
+  labels:
+    app: spark
+data:
+  SPARK_VERSION: "3.3.0"
+  SPARK_DRIVER_MEMORY: "2g"
+  SPARK_EXECUTOR_MEMORY: "4g"
+  SPARK_EXECUTOR_CORES: "2"
+  SPARK_EVENT_LOG_ENABLED: "true"
+  SPARK_METRICS_ENABLED: "true"

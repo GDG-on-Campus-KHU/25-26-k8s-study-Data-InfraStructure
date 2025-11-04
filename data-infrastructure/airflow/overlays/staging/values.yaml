@@ -1,0 +1,25 @@
+webserver:
+  service:
+    type: LoadBalancer  # 외부 테스트 환경
+    ports:
+      - name: http
+        port: 8080
+
+workers:
+  replicas: 2
+  resources:
+    requests:
+      memory: "1Gi"
+      cpu: "0.5"
+    limits:
+      memory: "2Gi"
+      cpu: "1"
+
+postgresql:
+  enabled: true
+  auth:
+    username: airflow
+    database: airflow-staging
+
+redis:
+  enabled: true

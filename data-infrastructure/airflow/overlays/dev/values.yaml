@@ -1,0 +1,22 @@
+webserver:
+  service:
+    type: ClusterIP  # 내부 접근만 허용
+
+workers:
+  replicas: 1
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "0.3"
+    limits:
+      memory: "1Gi"
+      cpu: "0.5"
+
+postgresql:
+  enabled: true
+  auth:
+    username: airflow
+    database: airflow-dev
+
+redis:
+  enabled: true
